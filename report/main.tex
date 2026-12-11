@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\definecolor{codebg}{rgb}{0.96,0.96,0.97}
+\definecolor{codeblue}{rgb}{0.1,0.3,0.6}
+\definecolor{codegray}{rgb}{0.4,0.4,0.4}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{codegray},
+  keywordstyle=\color{codeblue}\bfseries,
+  commentstyle=\color{codegray}\itshape,
+  showstringspaces=false
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Master SDIA — Sécurité des applications}
+\rhead{Atelier DevSecOps avec Java}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\Large \textbf{Université Hassan II de Casablanca}}\\[0.3cm]
+  {\large \textbf{ENSET Mohammedia}}\\[1.5cm]
+  {\large Master SDIA — Systèmes Distribués et Intelligence Artificielle}\\[0.3cm]
+  {\large Module : Sécurité des applications}\\[2cm]
+  \rule{\linewidth}{0.5mm}\\[0.5cm]
+  {\Huge \textbf{Mise en place d'un pipeline d'intégration continue sécurisée avec Java}}\\[0.5cm]
+  \rule{\linewidth}{0.5mm}\\[2cm]
+  {\large \textbf{Réalisé par :}}\\
+  Imane MEKKAOUI\\
+  Yazid ESSOKTANI\\[2cm]
+  {\large \textbf{Année universitaire :} 2026--2027}\\[1cm]
+  {\small Dépôt GitHub : \url{https://github.com/ImaneMekkaoui1/devsecops-java}}
+  \vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction générale et objectifs}
+Dans le cadre du module \textit{Sécurité des applications} du Master SDIA à l'ENSET Mohammedia, nous avons réalisé l'atelier DevSecOps avec Java. L'objectif est d'intégrer la sécurité dès les premières phases du cycle de développement (\textit{Shift-Left Security}) autour d'une API Spring Boot 3.5.16 (Java 21) en combinant :
+\begin{itemize}
+  \item des tests de sécurité automatisés avec JUnit 5 et MockMvc ;
+  \item l'analyse de composition logicielle (SCA) et la détection de secrets avec Trivy ;
+  \item l'analyse statique de code (SAST) avec GitHub CodeQL ;
+  \item des \textit{Security Gates} sur la branche \texttt{main} empêchant toute fusion en cas de régression.
+\end{itemize}
+
+\section{Environnement technique}
+Les manipulations ont été exécutées sur macOS avec les outils vérifiés suivants :
+\begin{itemize}
+  \item \textbf{Java} : OpenJDK 21 (\texttt{openjdk@21}) ;
+  \item \textbf{Maven} : Apache Maven 3.10.0 ;
+  \item \textbf{Git \& GitHub CLI} : Git 2.50.1, \texttt{gh} 2.106.1 authentifié sur le compte \texttt{ImaneMekkaoui1} ;
+  \item \textbf{Port 8080} : libre avant le démarrage de Spring Boot.
+\end{itemize}
+
+\section{Analyse du projet initial et exécution locale}
+Le projet initial comprend \texttt{pom.xml}, \texttt{ApiController.java}, \texttt{SecurityConfig.java}, \texttt{ApiSecurityTest.java}, \texttt{.github/workflows/devsecops.yml} et \texttt{.gitignore}.
+
+L'API expose deux endpoints :
+\begin{itemize}
+  \item \texttt{GET /api/public} : accessible à tous (HTTP \texttt{200 OK}, \texttt{\{"message":"Bienvenue"\}}) ;
+  \item \texttt{GET /api/admin/report} : réservé aux administrateurs (HTTP \texttt{401 Unauthorized} en anonyme, \texttt{403 Forbidden} pour \texttt{ROLE\_USER}, \texttt{200 OK} pour \texttt{ROLE\_ADMIN}).
+\end{itemize}
+
+Lors de l'exécution initiale de \texttt{mvn test}, trois tests réussissent mais \texttt{userCannotAccessAdmin} échoue : il attend \texttt{403} et reçoit \texttt{200}. Le pipeline GitHub Actions initial (run \texttt{48828937849}) confirme cet échec sur le job \texttt{ci-tests}, tandis que \texttt{security-scan} réussit.
+
+\section{Correction du contrôle d'accès (OWASP Broken Access Control)}
+\subsection{Contexte et problème identifié}
+Dans \texttt{SecurityConfig.java}, la règle initiale autorisait tout utilisateur authentifié, quel que soit son rôle :
+\begin{lstlisting}[language=Java]
+.requestMatchers("/api/admin/**").authenticated()
+\end{lstlisting}
+Cela correspond à la catégorie \textbf{OWASP A01 : Broken Access Control}, car un utilisateur standard (\texttt{ROLE\_USER}) accède aux rapports d'administration.
+
+\subsection{Correction appliquée et résultats}
+Sur la branche \texttt{fix/admin-access}, nous avons appliqué la correction :
+\begin{lstlisting}[language=Java]
+.requestMatchers("/api/admin/**").hasRole("ADMIN")
+\end{lstlisting}
+Après correction, \texttt{mvn -B clean verify} exécute les 4 tests avec succès (\texttt{Failures: 0, Errors: 0}). La Pull Request \#1 vers \texttt{main} a été créée.
+
+\section{Software Composition Analysis (SCA) avec Trivy et Secret Scanning}
+Le job \texttt{security-scan} utilise \texttt{aquasecurity/trivy-action} avec \texttt{scan-type: fs}, \texttt{scanners: 'vuln,secret'}, \texttt{severity: 'HIGH,CRITICAL'} et \texttt{exit-code: '1'}.
+
+En introduisant temporairement \texttt{org.apache.commons:commons-text:1.9} dans \texttt{pom.xml}, Trivy a détecté la vulnérabilité critique \textbf{CVE-2022-42889} (run \texttt{48829205590}) :
+\begin{table}[h]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Champ} & \textbf{Valeur observée} \\
+    \midrule
+    Bibliothèque & \texttt{org.apache.commons:commons-text} \\
+    Version vulnérable & \texttt{1.9} \\
+    Identifiant CVE & \texttt{CVE-2022-42889} \\
+    Gravité & \texttt{CRITICAL} \\
+    Description & \textit{apache-commons-text: variable interpolation RCE} \\
+    Version corrective & \texttt{1.10.0} \\
+    Solution appliquée & Suppression de la dépendance inutile (\texttt{pom.xml.corrige}) \\
+    Statut Trivy & Échec lors du test, puis Succès après suppression \\
+    \bottomrule
+  \end{tabular}
+  \caption{Fiche de vulnérabilité CVE-2022-42889}
+\end{table}
+
+Le scanner de secrets (\texttt{secret}) n'a détecté aucun secret exposé dans le dépôt, et \texttt{.gitignore} exclut \texttt{target/}, \texttt{.idea/}, \texttt{*.iml} et \texttt{.env}.
+
+\section{Analyse statique SAST avec CodeQL}
+Nous avons intégré \texttt{.github/workflows/codeql.yml} (\texttt{languages: java-kotlin}, \texttt{build-mode: none}, \texttt{queries: security-extended}). L'exécution sur GitHub Actions s'est terminée avec succès et \textbf{0 alerte} dans la section Code Scanning. L'absence d'alerte SAST ne garantit pas à elle seule l'absence totale de vulnérabilités logiques, d'où la complémentarité avec les tests fonctionnels de sécurité et le SCA.
+
+\section{Security Gates et validation de la non-régression}
+La branche \texttt{main} a été protégée via l'API GitHub :
+\begin{itemize}
+  \item Pull Request obligatoire avant fusion ;
+  \item Contrôles requis : \texttt{ci-tests}, \texttt{security-scan}, \texttt{analyze} (\texttt{strict: true}) ;
+  \item \texttt{enforce\_admins: true}.
+\end{itemize}
+Sur la branche \texttt{test/security-regression}, la réintroduction temporaire de \texttt{.authenticated()} a provoqué l'échec de \texttt{userCannotAccessAdmin} en local et sur GitHub Actions (\texttt{ci-tests}). La Pull Request \#2 a été effectivement bloquée (\texttt{mergeStateStatus: BLOCKED}) puis fermée sans fusion.
+
+\section{Tableau de synthèse et conclusion}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Contrôle} & \textbf{Outil} & \textbf{Problème détecté} & \textbf{Résultat final} \\
+    \midrule
+    Security Testing & JUnit / MockMvc & HTTP 200 au lieu de 403 sur \texttt{/api/admin/report} & 4/4 tests réussis \\
+    SCA & Trivy (\texttt{vuln}) & CVE-2022-42889 (CRITICAL) sur \texttt{commons-text:1.9} & 0 vulnérabilité \\
+    Secret Scanning & Trivy (\texttt{secret}) & Aucun secret exposé & Succès \\
+    SAST & CodeQL & Aucune alerte détectée & Succès (0 alerte) \\
+    Security Gates & GitHub & Régression simulée sur PR \#2 & Fusion bloquée \\
+    \bottomrule
+  \end{tabular}
+  \caption{Synthèse des contrôles DevSecOps}
+\end{table}
+
+Ce pipeline DevSecOps garantit désormais qu'aucune régression de contrôle d'accès, dépendance critique ou fuite de secret ne peut être fusionnée dans \texttt{main}.
+
+\end{document}

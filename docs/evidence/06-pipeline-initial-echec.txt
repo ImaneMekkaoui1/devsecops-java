@@ -1,0 +1,83 @@
+
+X main DevSecOps · 48828937849
+Triggered via push less than a minute ago
+
+JOBS
+X ci-tests in 18s (ID 150137725821)
+  ✓ Set up job
+  ✓ Run actions/checkout@v6
+  ✓ Run actions/setup-java@v5
+  X Build and security tests
+  ✓ Post Run actions/setup-java@v5
+  ✓ Post Run actions/checkout@v6
+  ✓ Complete job
+✓ security-scan in 20s (ID 150137726392)
+
+ANNOTATIONS
+X Process completed with exit code 1.
+ci-tests: .github#145
+
+
+To see what failed, try: gh run view 48828937849 --log-failed
+View this run on GitHub: https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48828937849
+=== LOGS FAILED ===
+ci-tests	Build and security tests	2026-12-11T16:47:45.9538103Z      Async result = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9538370Z 
+ci-tests	Build and security tests	2026-12-11T16:47:45.9538618Z Resolved Exception:
+ci-tests	Build and security tests	2026-12-11T16:47:45.9538942Z              Type = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9539181Z 
+ci-tests	Build and security tests	2026-12-11T16:47:45.9539450Z ModelAndView:
+ci-tests	Build and security tests	2026-12-11T16:47:45.9539768Z         View name = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9540083Z              View = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9540406Z             Model = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9540655Z 
+ci-tests	Build and security tests	2026-12-11T16:47:45.9540847Z FlashMap:
+ci-tests	Build and security tests	2026-12-11T16:47:45.9541157Z        Attributes = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9541405Z 
+ci-tests	Build and security tests	2026-12-11T16:47:45.9541623Z MockHttpServletResponse:
+ci-tests	Build and security tests	2026-12-11T16:47:45.9541972Z            Status = 200
+ci-tests	Build and security tests	2026-12-11T16:47:45.9542696Z     Error message = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9545612Z           Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+ci-tests	Build and security tests	2026-12-11T16:47:45.9546624Z      Content type = application/json
+ci-tests	Build and security tests	2026-12-11T16:47:45.9547017Z              Body = {"report":"ADMIN_ONLY"}
+ci-tests	Build and security tests	2026-12-11T16:47:45.9547396Z     Forwarded URL = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9547802Z    Redirected URL = null
+ci-tests	Build and security tests	2026-12-11T16:47:45.9548145Z           Cookies = []
+ci-tests	Build and security tests	2026-12-11T16:47:45.9959510Z [ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.794 s <<< FAILURE! -- in ma.enset.devsecops.ApiSecurityTest
+ci-tests	Build and security tests	2026-12-11T16:47:45.9965033Z [ERROR] ma.enset.devsecops.ApiSecurityTest.userCannotAccessAdmin -- Time elapsed: 0.055 s <<< FAILURE!
+ci-tests	Build and security tests	2026-12-11T16:47:45.9965773Z java.lang.AssertionError: Status expected:<403> but was:<200>
+ci-tests	Build and security tests	2026-12-11T16:47:45.9966388Z 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9967174Z 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9968043Z 	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9968852Z 	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9969544Z 	at ma.enset.devsecops.ApiSecurityTest.userCannotAccessAdmin(ApiSecurityTest.java:34)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9970182Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9970706Z 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9971220Z 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+ci-tests	Build and security tests	2026-12-11T16:47:45.9971579Z 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0444352Z [INFO] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0445026Z [INFO] Results:
+ci-tests	Build and security tests	2026-12-11T16:47:46.0445183Z [INFO] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0447102Z [ERROR] Failures: 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0447594Z [ERROR]   ApiSecurityTest.userCannotAccessAdmin:34 Status expected:<403> but was:<200>
+ci-tests	Build and security tests	2026-12-11T16:47:46.0448000Z [INFO] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0448241Z [ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0
+ci-tests	Build and security tests	2026-12-11T16:47:46.0448466Z [INFO] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0470803Z [INFO] ------------------------------------------------------------------------
+ci-tests	Build and security tests	2026-12-11T16:47:46.0471143Z [INFO] BUILD FAILURE
+ci-tests	Build and security tests	2026-12-11T16:47:46.0471367Z [INFO] ------------------------------------------------------------------------
+ci-tests	Build and security tests	2026-12-11T16:47:46.0477756Z [INFO] Total time:  10.634 s
+ci-tests	Build and security tests	2026-12-11T16:47:46.0478902Z [INFO] Finished at: 2026-12-11T16:47:46Z
+ci-tests	Build and security tests	2026-12-11T16:47:46.0479211Z [INFO] ------------------------------------------------------------------------
+ci-tests	Build and security tests	2026-12-11T16:47:46.0482993Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project devsecops-java: There are test failures.
+ci-tests	Build and security tests	2026-12-11T16:47:46.0483601Z [ERROR] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0484027Z [ERROR] See /home/runner/work/devsecops-java/devsecops-java/target/surefire-reports for the individual test results.
+ci-tests	Build and security tests	2026-12-11T16:47:46.0484813Z [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+ci-tests	Build and security tests	2026-12-11T16:47:46.0485277Z [ERROR] -> [Help 1]
+ci-tests	Build and security tests	2026-12-11T16:47:46.0485480Z [ERROR] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0485787Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+ci-tests	Build and security tests	2026-12-11T16:47:46.0486190Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+ci-tests	Build and security tests	2026-12-11T16:47:46.0486517Z [ERROR] 
+ci-tests	Build and security tests	2026-12-11T16:47:46.0486887Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+ci-tests	Build and security tests	2026-12-11T16:47:46.0487390Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+ci-tests	Build and security tests	2026-12-11T16:47:46.0750971Z ##[error]Process completed with exit code 1.

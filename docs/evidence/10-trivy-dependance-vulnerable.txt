@@ -1,0 +1,242 @@
+security-scan	Trivy filesystem scan	﻿2026-12-11T16:49:00.5093170Z ##[group]Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5094381Z with:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5095030Z   scan-type: fs
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5095707Z   scan-ref: .
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5096388Z   scanners: vuln,secret
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5097131Z   format: table
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5097821Z   severity: HIGH,CRITICAL
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5098553Z   exit-code: 1
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5099237Z   ignore-unfixed: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5099969Z   vuln-type: os,library
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5100930Z   cache-dir: /home/runner/work/devsecops-java/devsecops-java/.cache/trivy
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5102000Z   list-all-pkgs: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5102816Z   version: v0.70.0
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5103496Z   cache: true
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5104181Z   skip-setup-trivy: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5109964Z   token-setup-trivy: ***
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5110719Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5169451Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5365467Z ##[group]Run aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5366609Z with:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5367254Z   version: v0.70.0
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5367935Z   cache: true
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5373847Z   token: ***
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5374543Z   path: $HOME/.local/bin
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5375347Z   github-server-url: https://github.com
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5376190Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5392172Z ##[start-action display=Binary dir;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.binary-dir]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5441434Z ##[group]Run echo "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5442918Z ^[[36;1mecho "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5480855Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5481817Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5623727Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.binary-dir;outcome=success;conclusion=success;duration_ms=22]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5631290Z ##[start-action display=Check the version for caching;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5646215Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5651480Z ##[start-action display=Restore Trivy binary from cache;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.cache]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5737843Z ##[group]Run actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5738878Z with:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5739553Z   path: /home/runner/.local/bin/trivy-bin
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5740419Z   key: trivy-binary-v0.70.0-Linux-X64
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5741247Z   enableCrossOsArchive: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5742017Z   fail-on-cache-miss: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5742886Z   lookup-only: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:00.5743584Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:01.0074050Z Cache hit for: trivy-binary-v0.70.0-Linux-X64
+security-scan	Trivy filesystem scan	2026-12-11T16:49:02.3146785Z Received 8388608 of 43744477 (19.2%), 8.0 MBs/sec
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.2590982Z Received 43744477 of 43744477 (100.0%), 21.5 MBs/sec
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.2593358Z Cache Size: ~42 MB (43744477 B)
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.2613381Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0bb376fb-e173-43d8-a7c2-e19b9073f275/cache.tzst -P -C /home/runner/work/devsecops-java/devsecops-java --use-compress-program unzstd
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.4510834Z Cache restored successfully
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.5875790Z Cache restored from key: trivy-binary-v0.70.0-Linux-X64
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.5993656Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.cache;outcome=success;conclusion=success;duration_ms=3033]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.5997198Z ##[start-action display=Checkout install script;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_checkout]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6004136Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_checkout;outcome=skipped;conclusion=skipped;duration_ms=0]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6006285Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_2]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6010389Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6012170Z ##[start-action display=Add Trivy binary to $GITHUB_PATH;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_3]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6037960Z ##[group]Run echo /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6038366Z ^[[36;1mecho /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6068922Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6069247Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6125857Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_3;outcome=success;conclusion=success;duration_ms=11]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6127947Z ##[start-action display=Save Trivy binary to cache;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_cache]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6134458Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6145354Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy;outcome=success;conclusion=success;duration_ms=3097]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6147139Z ##[start-action display=Get current date;id=__aquasecurity_trivy-action.date]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6168346Z ##[group]Run echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6168700Z ^[[36;1mecho "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6197345Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6197673Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6283004Z ##[end-action id=__aquasecurity_trivy-action.date;outcome=success;conclusion=success;duration_ms=13]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6285001Z ##[start-action display=Restore DB from cache;id=__aquasecurity_trivy-action.__actions_cache]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6337661Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6337968Z with:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6338255Z   path: /home/runner/work/devsecops-java/devsecops-java/.cache/trivy
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6338616Z   key: cache-trivy-2026-12-11
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6338834Z   restore-keys: cache-trivy-
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6339051Z   enableCrossOsArchive: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6339268Z   fail-on-cache-miss: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6339471Z   lookup-only: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6339655Z   save-always: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.6339839Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:03.9877841Z Cache hit for: cache-trivy-2026-12-11
+security-scan	Trivy filesystem scan	2026-12-11T16:49:05.2665327Z Received 20971520 of 110275351 (19.0%), 20.0 MBs/sec
+security-scan	Trivy filesystem scan	2026-12-11T16:49:06.0429442Z Received 110275351 of 110275351 (100.0%), 59.2 MBs/sec
+security-scan	Trivy filesystem scan	2026-12-11T16:49:06.0431092Z Cache Size: ~105 MB (110275351 B)
+security-scan	Trivy filesystem scan	2026-12-11T16:49:06.0466564Z [command]/usr/bin/tar -xf /home/runner/work/_temp/414e02f2-4012-496b-a5e0-669025f8dcee/cache.tzst -P -C /home/runner/work/devsecops-java/devsecops-java --use-compress-program unzstd
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.1487064Z Cache restored successfully
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.1596557Z Cache restored from key: cache-trivy-2026-12-11
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.1790919Z ##[end-action id=__aquasecurity_trivy-action.__actions_cache;outcome=success;conclusion=success;duration_ms=4550]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.1798414Z ##[start-action display=Set GitHub Path;id=__aquasecurity_trivy-action.__run]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2207791Z ##[group]Run echo "$GITHUB_ACTION_PATH" >> $GITHUB_PATH
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2208313Z ^[[36;1mecho "$GITHUB_ACTION_PATH" >> $GITHUB_PATH^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2241462Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2241761Z env:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2242139Z   GITHUB_ACTION_PATH: /home/runner/work/_actions/aquasecurity/trivy-action/ed142fd0673e97e23eac54620cfb913e5ce36c25
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2242996Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2723032Z ##[end-action id=__aquasecurity_trivy-action.__run;outcome=success;conclusion=success;duration_ms=92]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.2726048Z ##[start-action display=Clear Trivy Envs file;id=__aquasecurity_trivy-action.__run_2]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.3582742Z ##[group]Run rm -f trivy_envs.txt
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.3583179Z ^[[36;1mrm -f trivy_envs.txt^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.3583506Z ^[[36;1mtouch trivy_envs.txt^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.3621182Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.3621500Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.4774902Z ##[end-action id=__aquasecurity_trivy-action.__run_2;outcome=success;conclusion=success;duration_ms=204]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.4780210Z ##[start-action display=Set Trivy environment variables;id=__aquasecurity_trivy-action.__run_3]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5953965Z ##[group]Run # Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5955300Z ^[[36;1m# Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5956124Z ^[[36;1m# This limitation affects how we handle default values and empty inputs.^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5957186Z ^[[36;1m# For more information, see: https://github.com/actions/runner/issues/924^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5957675Z ^[[36;1m^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5958140Z ^[[36;1m# The following logic implements the configuration priority described in the README:^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5958707Z ^[[36;1m#^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5958955Z ^[[36;1m# Inputs^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5959251Z ^[[36;1m# Environment Variables^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5960113Z ^[[36;1m# Config File^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5960406Z ^[[36;1m# Defaults^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5960674Z ^[[36;1m#^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5961185Z ^[[36;1m# As noted above defaults are awkward to handle as GitHub Actions will inject those values as the input^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5962134Z ^[[36;1m# if the caller doesn't provide them, thus if the input matches the default we don't set it as we^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5963163Z ^[[36;1m# can't tell the difference.  Plus if we did set it when it was the default value then it could potentially^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5964139Z ^[[36;1m# override an external environment variable, or something in the callers configuration file, which then wouldn't^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5964919Z ^[[36;1m# match the configuration priority that is documented.^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5965376Z ^[[36;1mset_env_var_if_provided() {^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5965739Z ^[[36;1m  local var_name="$1"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5966067Z ^[[36;1m  local input_value="$2"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5966416Z ^[[36;1m  local default_value="$3"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5966739Z ^[[36;1m^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5967118Z ^[[36;1m  if [ -n "$input_value" ] && [ "$input_value" != "$default_value" ]; then^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5967742Z ^[[36;1m    # If action was provided with explicit input by the caller set that^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5968456Z ^[[36;1m    # Use printf %q to safely escape special characters and prevent command injection^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5969172Z ^[[36;1m    printf 'export %s=%q\n' "$var_name" "$input_value" >> trivy_envs.txt^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5969664Z ^[[36;1m  fi^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5969937Z ^[[36;1m}^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5970189Z ^[[36;1m^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5970576Z ^[[36;1m# Set environment variables, handling those with default values^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5971340Z ^[[36;1m# cf. https://aquasecurity.github.io/trivy/latest/docs/configuration/#environment-variables^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5972084Z ^[[36;1mset_env_var_if_provided "TRIVY_INPUT" "$INPUT_INPUT" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5972834Z ^[[36;1mset_env_var_if_provided "TRIVY_EXIT_CODE" "$INPUT_EXIT_CODE" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5973494Z ^[[36;1mset_env_var_if_provided "TRIVY_IGNORE_UNFIXED" "$INPUT_IGNORE_UNFIXED" "false"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5974208Z ^[[36;1mset_env_var_if_provided "TRIVY_PKG_TYPES" "$INPUT_VULN_TYPE" "os,library"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5975260Z ^[[36;1mset_env_var_if_provided "TRIVY_SEVERITY" "$INPUT_SEVERITY" "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5975993Z ^[[36;1mset_env_var_if_provided "TRIVY_FORMAT" "$INPUT_FORMAT" "table"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5976591Z ^[[36;1mset_env_var_if_provided "TRIVY_TEMPLATE" "$INPUT_TEMPLATE" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5977168Z ^[[36;1mset_env_var_if_provided "TRIVY_OUTPUT" "$INPUT_OUTPUT" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5977730Z ^[[36;1mset_env_var_if_provided "TRIVY_SKIP_DIRS" "$INPUT_SKIP_DIRS" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5978341Z ^[[36;1mset_env_var_if_provided "TRIVY_SKIP_FILES" "$INPUT_SKIP_FILES" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5978912Z ^[[36;1mset_env_var_if_provided "TRIVY_TIMEOUT" "$INPUT_TIMEOUT" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5979533Z ^[[36;1mset_env_var_if_provided "TRIVY_IGNORE_POLICY" "$INPUT_IGNORE_POLICY" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5980175Z ^[[36;1mset_env_var_if_provided "TRIVY_QUIET" "$INPUT_HIDE_PROGRESS" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5980762Z ^[[36;1mset_env_var_if_provided "TRIVY_LIST_ALL_PKGS" "$INPUT_LIST_ALL_PKGS" "false"^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5981384Z ^[[36;1mset_env_var_if_provided "TRIVY_SCANNERS" "$INPUT_SCANNERS" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5981954Z ^[[36;1mset_env_var_if_provided "TRIVY_CONFIG" "$INPUT_TRIVY_CONFIG" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5982940Z ^[[36;1mset_env_var_if_provided "TRIVY_TF_VARS" "$INPUT_TF_VARS" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.5983519Z ^[[36;1mset_env_var_if_provided "TRIVY_DOCKER_HOST" "$INPUT_DOCKER_HOST" ""^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6020069Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6020501Z env:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6020770Z   INPUT_INPUT: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6021044Z   INPUT_EXIT_CODE: 1
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6021344Z   INPUT_IGNORE_UNFIXED: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6021683Z   INPUT_VULN_TYPE: os,library
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6021998Z   INPUT_SEVERITY: HIGH,CRITICAL
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6022332Z   INPUT_FORMAT: table
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6022813Z   INPUT_TEMPLATE: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6023081Z   INPUT_OUTPUT: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6023353Z   INPUT_SKIP_DIRS: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6023612Z   INPUT_SKIP_FILES: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6023885Z   INPUT_TIMEOUT: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6024169Z   INPUT_IGNORE_POLICY: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6024459Z   INPUT_HIDE_PROGRESS: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6024761Z   INPUT_LIST_ALL_PKGS: false
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6025178Z   INPUT_SCANNERS: vuln,secret
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6025536Z   INPUT_TRIVY_CONFIG: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6025813Z   INPUT_TF_VARS: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6026077Z   INPUT_DOCKER_HOST: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.6026363Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.7146126Z ##[end-action id=__aquasecurity_trivy-action.__run_3;outcome=success;conclusion=success;duration_ms=236]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.7149809Z ##[start-action display=Run Trivy;id=__aquasecurity_trivy-action.__run_4]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8233127Z ##[group]Run entrypoint.sh
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8233417Z ^[[36;1mentrypoint.sh^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8263652Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8263937Z env:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8264141Z   INPUT_SCAN_TYPE: fs
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8264331Z   INPUT_IMAGE_REF: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8264513Z   INPUT_SCAN_REF: .
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8264696Z   INPUT_TRIVYIGNORES: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8264884Z   INPUT_GITHUB_PAT: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8265085Z   INPUT_LIMIT_SEVERITIES_FOR_SARIF: 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8265419Z   TRIVY_CACHE_DIR: /home/runner/work/devsecops-java/devsecops-java/.cache/trivy
+security-scan	Trivy filesystem scan	2026-12-11T16:49:08.8265738Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:09.0143827Z Running Trivy with options: trivy fs .
+security-scan	Trivy filesystem scan	2026-12-11T16:49:09.0635014Z 2026-12-11T16:49:09Z	INFO	[vuln] Vulnerability scanning is enabled
+security-scan	Trivy filesystem scan	2026-12-11T16:49:09.0636053Z 2026-12-11T16:49:09Z	INFO	[secret] Secret scanning is enabled
+security-scan	Trivy filesystem scan	2026-12-11T16:49:09.0651528Z 2026-12-11T16:49:09Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+security-scan	Trivy filesystem scan	2026-12-11T16:49:09.0655244Z 2026-12-11T16:49:09Z	INFO	[secret] Please see https://trivy.dev/docs/v0.70/guide/scanner/secret#recommendation for faster secret detection
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4609885Z 2026-12-11T16:49:10Z	INFO	Number of language-specific files	num=1
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4610527Z 2026-12-11T16:49:10Z	INFO	[pom] Detecting vulnerabilities...
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4618525Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4618754Z Report Summary
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4618929Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4619479Z ┌─────────┬──────┬─────────────────┬─────────┐
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4619934Z │ Target  │ Type │ Vulnerabilities │ Secrets │
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4620377Z ├─────────┼──────┼─────────────────┼─────────┤
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4621095Z │ pom.xml │ pom  │        1        │    -    │
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4621549Z └─────────┴──────┴─────────────────┴─────────┘
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4621881Z Legend:
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4622119Z - '-': Not scanned
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4622407Z - '0': Clean (no security findings detected)
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4622779Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4622799Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4622927Z For OSS Maintainers: VEX Notice
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4623251Z --------------------------------
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4623901Z If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4625141Z VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4625859Z Learn more and start using VEX: https://trivy.dev/docs/v0.70/guide/supply-chain/vex/repo#publishing-vex-documents
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4626188Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4626364Z To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4626604Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4626607Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4626682Z pom.xml (pom)
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4626876Z =============
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4627057Z Total: 1 (HIGH: 0, CRITICAL: 1)
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4627197Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4627589Z ┌─────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────┐
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4628305Z │             Library             │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                      Title                      │
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4628705Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4628824Z 📣 ^[[34mNotices:^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4629114Z   - Version 0.77.0 of Trivy is now available, current version is 0.70.0
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4629332Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4629508Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4629753Z 
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4630118Z ├─────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────┤
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4630817Z │ org.apache.commons:commons-text │ CVE-2022-42889 │ CRITICAL │ fixed  │ 1.9               │ 1.10.0        │ apache-commons-text: variable interpolation RCE │
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4631492Z │                                 │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2022-42889      │
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4632122Z └─────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────┘
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4697334Z ##[error]Process completed with exit code 1.
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4704212Z ##[end-action id=__aquasecurity_trivy-action.__run_4;outcome=failure;conclusion=failure;duration_ms=1755]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.4707386Z ##[start-action display=Remove Trivy Envs file;id=__aquasecurity_trivy-action.__run_5]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.5072208Z ##[group]Run rm -f trivy_envs.txt
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.5072520Z ^[[36;1mrm -f trivy_envs.txt^[[0m
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.5103175Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.5103472Z ##[endgroup]
+security-scan	Trivy filesystem scan	2026-12-11T16:49:10.6721715Z ##[end-action id=__aquasecurity_trivy-action.__run_5;outcome=success;conclusion=success;duration_ms=201]
