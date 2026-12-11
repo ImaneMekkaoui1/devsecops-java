@@ -1,0 +1,17 @@
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment Homebrew (build 21.0.13.0.3)
+OpenJDK 64-Bit Server VM Homebrew (build 21.0.13.0.3, mixed mode, sharing)
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: /opt/homebrew/Cellar/maven/3.10.0/libexec
+Java version: 21.0.13.0.3, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@21/21.0.13.0.3/libexec/openjdk.jdk/Contents/Home
+Default locale: en_MA, platform encoding: UTF-8, time zone: Africa/Casablanca
+OS name: "mac os x", version: "26.4", arch: "aarch64", family: "mac"
+git version 2.50.1 (Apple Git-155)
+gh version 2.106.1 (2026-12-03)
+https://github.com/cli/cli/releases/tag/v2.106.1
+github.com
+  ✓ Logged in to github.com account ImaneMekkaoui1 (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'

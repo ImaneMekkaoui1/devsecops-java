@@ -1,0 +1,12 @@
+HTTP/1.1 401 
+Set-Cookie: JSESSIONID=0E16B2E4474435C8E175973D78397698; Path=/; HttpOnly
+WWW-Authenticate: Basic realm="Realm"
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 0
+Date: Fri, 11 Dec 2026 16:47:03 GMT
+

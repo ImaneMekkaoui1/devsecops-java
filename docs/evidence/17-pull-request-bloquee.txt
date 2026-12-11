@@ -1,0 +1,9 @@
+{"mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE","number":2,"state":"OPEN","title":"Lab: security regression"}
+=== CHECKS ===
+ci-tests	fail	29s	https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48829844318/job/150140947857	
+ci-tests	fail	27s	https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48829861612/job/150141015864	
+CodeQL	pass	3s	https://github.com/ImaneMekkaoui1/devsecops-java/runs/150141848459	
+analyze	pass	1m34s	https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48829844133/job/150140947099	
+analyze	pass	1m22s	https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48829861524/job/150141014850	
+security-scan	pass	18s	https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48829844318/job/150140948268	
+security-scan	pass	16s	https://github.com/ImaneMekkaoui1/devsecops-java/actions/runs/48829861612/job/150141015169	
